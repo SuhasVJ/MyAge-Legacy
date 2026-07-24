@@ -80,7 +80,9 @@
       }
 
       .store-btn,
-      .register-btn {
+      .register-btn,
+      .calc-btn,
+      .clear-btn {
         display: inline-block;
         width: 100%;
         padding: 12px 14px;
@@ -88,6 +90,8 @@
         font-size: 1rem;
         font-weight: 600;
         text-decoration: none;
+        border: none;
+        cursor: pointer;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
@@ -103,10 +107,71 @@
         color: white;
       }
 
+      .calc-btn {
+        background: linear-gradient(135deg, #2563eb, #3b82f6);
+        color: white;
+      }
+
+      .clear-btn {
+        background: #e2e8f0;
+        color: #334155;
+      }
+
       .store-btn:hover,
-      .register-btn:hover {
+      .register-btn:hover,
+      .calc-btn:hover,
+      .clear-btn:hover {
         transform: translateY(-1px);
         box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+      }
+
+      .calculator-section {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid #e2e8f0;
+      }
+
+      .calculator-section h3 {
+        margin: 0 0 10px;
+        font-size: 1rem;
+        color: #0f172a;
+      }
+
+      .calculator-form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .calculator-form input {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1px solid #cbd5e1;
+        border-radius: 10px;
+        outline: none;
+        font-size: 1rem;
+      }
+
+      .calculator-form input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+      }
+
+      .button-row {
+        display: flex;
+        gap: 10px;
+      }
+
+      .result {
+        margin-top: 12px;
+        padding: 12px;
+        border-radius: 12px;
+        background: linear-gradient(135deg, #eff6ff, #f8fafc);
+        text-align: center;
+        font-weight: 700;
+        min-height: 44px;
+        color: #1e3a8a;
+        border: 1px solid #bfdbfe;
       }
 
       .note {
@@ -149,8 +214,121 @@
       >
         Register Your Interest
       </a>
+
+      <div class="calculator-section">
+        <h3>Calculate Age</h3>
+        <form class="calculator-form" id="ageForm">
+          <input
+            id="dob"
+            type="text"
+            placeholder="DD/MM/YYYY"
+            maxlength="10"
+            autocomplete="off"
+            required
+          />
+          <div class="button-row">
+            <button class="calc-btn" type="submit">Calculate Age</button>
+            <button class="clear-btn" type="button" id="clearBtn">Clear</button>
+          </div>
+        </form>
+        <div id="result" class="result">Your age will appear here.</div>
+      </div>
     </div>
 
     <div class="footer">© 2026 MyAge. All rights reserved.</div>
+
+    <script>
+      const form = document.getElementById("ageForm");
+      const dobInput = document.getElementById("dob");
+      const clearBtn = document.getElementById("clearBtn");
+      const result = document.getElementById("result");
+
+      function showResult(message, isError = false) {
+        result.className = isError ? "result error" : "result";
+        result.textContent = message;
+      }
+
+      function formatDateInput(value) {
+        const digits = value.replace(/\D/g, "").slice(0, 8);
+        let formatted = "";
+
+        if (digits.length > 0) formatted += digits.slice(0, 2);
+        if (digits.length > 2) formatted += "/" + digits.slice(2, 4);
+        if (digits.length > 4) formatted += "/" + digits.slice(4, 8);
+
+        return formatted;
+      }
+
+      function isValidDate(day, month, year) {
+        const date = new Date(year, month - 1, day);
+        return (
+          date.getFullYear() === year &&
+          date.getMonth() === month - 1 &&
+          date.getDate() === day
+        );
+      }
+
+      function calculateAge(birthDate) {
+        const today = new Date();
+        let years = today.getFullYear() - birthDate.getFullYear();
+        let months = today.getMonth() - birthDate.getMonth();
+        let days = today.getDate() - birthDate.getDate();
+
+        if (days < 0) {
+          months -= 1;
+          const prevMonth = new Date(today.getFullYear(), today.getMonth(), 0);
+          days += prevMonth.getDate();
+        }
+
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        return { years, months, days };
+      }
+
+      dobInput.addEventListener("input", function () {
+        dobInput.value = formatDateInput(dobInput.value);
+      });
+
+      clearBtn.addEventListener("click", function () {
+        dobInput.value = "";
+        showResult("Your age will appear here.");
+        dobInput.focus();
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const inputValue = dobInput.value.trim();
+        const match = inputValue.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+
+        if (!match) {
+          showResult("Please enter a valid date in DD/MM/YYYY format.", true);
+          return;
+        }
+
+        const day = Number(match[1]);
+        const month = Number(match[2]);
+        const year = Number(match[3]);
+
+        if (!isValidDate(day, month, year)) {
+          showResult("The date is invalid. Please check your input.", true);
+          return;
+        }
+
+        const birthDate = new Date(year, month - 1, day);
+        const today = new Date();
+
+        if (birthDate > today) {
+          showResult("Birth date cannot be in the future.", true);
+          return;
+        }
+
+        const age = calculateAge(birthDate);
+        showResult(`You are ${age.years} years, ${age.months} months, and ${age.days} days old.`);
+      });
+    </script>
   </body>
 </html>
