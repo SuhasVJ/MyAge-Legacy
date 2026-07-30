@@ -1,17 +1,8 @@
-/* ==========================================================================
-   MyAge Home Page
-   Page-level layout for index.html
-   ========================================================================== */
-
 :root {
   --home-section-space: 5.5rem;
   --home-section-space-sm: 4rem;
   --home-container-width: 1200px;
 }
-
-/* ------------------------------
-   Page shell
------------------------------- */
 
 body {
   background: #f8fafc;
@@ -44,10 +35,6 @@ section {
   color: var(--text-secondary);
   line-height: 1.75;
 }
-
-/* ------------------------------
-   Header / Navigation
------------------------------- */
 
 .header {
   position: sticky;
@@ -130,10 +117,6 @@ section {
   cursor: pointer;
 }
 
-/* ------------------------------
-   Hero
------------------------------- */
-
 .hero {
   padding: 5rem 0 6rem;
   background:
@@ -189,10 +172,6 @@ section {
   display: block;
 }
 
-/* ------------------------------
-   Calculator
------------------------------- */
-
 .calculator-section {
   background: #ffffff;
 }
@@ -211,10 +190,6 @@ section {
   flex-wrap: wrap;
   gap: 1rem;
 }
-
-/* ------------------------------
-   Dashboard / Statistics / Cards
------------------------------- */
 
 .dashboard-grid,
 .stats-grid,
@@ -261,34 +236,6 @@ section {
   line-height: 1;
 }
 
-.stats-card h3,
-.feature-card h3,
-.download-card h2 {
-  margin-top: 0;
-}
-
-.stats-card p {
-  color: var(--color-primary);
-}
-
-.feature-card p,
-.download-card p {
-  color: var(--text-secondary);
-  line-height: 1.75;
-}
-
-.feature-card {
-  text-align: left;
-}
-
-/* ------------------------------
-   Why MyAge
------------------------------- */
-
-.why-section {
-  background: #f8fafc;
-}
-
 .feature-list {
   list-style: none;
   margin: 1.75rem 0 0;
@@ -300,19 +247,7 @@ section {
   color: var(--text-secondary);
 }
 
-/* ------------------------------
-   Tools
------------------------------- */
-
-.tools-section {
-  background: #ffffff;
-}
-
-/* ------------------------------
-   FAQ
------------------------------- */
-
-.faq-section {
+.why-section {
   background: #f8fafc;
 }
 
@@ -351,10 +286,6 @@ section {
   line-height: 1.75;
 }
 
-/* ------------------------------
-   Download / Newsletter / CTA
------------------------------- */
-
 .download-section,
 .newsletter-section,
 .cta-section {
@@ -383,10 +314,6 @@ section {
 .cta-section .download-card {
   padding: 2.5rem;
 }
-
-/* ------------------------------
-   Footer
------------------------------- */
 
 .footer {
   background: #0f172a;
@@ -447,10 +374,6 @@ section {
   flex-wrap: wrap;
 }
 
-/* ------------------------------
-   Back to top / loader / toast
------------------------------- */
-
 .back-to-top {
   position: fixed;
   right: 1.25rem;
@@ -481,10 +404,6 @@ section {
   gap: .75rem;
   width: min(360px, calc(100vw - 2rem));
 }
-
-/* ------------------------------
-   Responsive
------------------------------- */
 
 @media (max-width: 992px) {
   .nav-links {
