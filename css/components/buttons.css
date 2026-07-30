@@ -77,7 +77,7 @@
    ========================================================================== */
 
 .btn-secondary {
-    color: var(--color-primary);
+    color: #fff;
 
     background: var(--color-white);
 
