@@ -1,11 +1,30 @@
-/* Home page layout */
+/* ==========================================================================
+   MyAge Home Page
+   Page-level layout for index.html
+   ========================================================================== */
+
+:root {
+  --home-section-space: 5.5rem;
+  --home-section-space-sm: 4rem;
+  --home-container-width: 1200px;
+}
+
+/* ------------------------------
+   Page shell
+------------------------------ */
+
+body {
+  background: #f8fafc;
+  color: var(--text-primary);
+}
+
 .container {
-  width: min(1200px, calc(100% - 2rem));
+  width: min(var(--home-container-width), calc(100% - 2rem));
   margin-inline: auto;
 }
 
 section {
-  padding: 5rem 0;
+  padding: var(--home-section-space) 0;
 }
 
 .section-header {
@@ -16,22 +35,27 @@ section {
 
 .section-header h2 {
   margin: .75rem 0 1rem;
-  line-height: 1.1;
+  line-height: 1.08;
 }
 
 .section-header p {
   max-width: 680px;
   margin: 0 auto;
   color: var(--text-secondary);
+  line-height: 1.75;
 }
 
-/* Header / nav */
+/* ------------------------------
+   Header / Navigation
+------------------------------ */
+
 .header {
   position: sticky;
   top: 0;
   z-index: 1000;
   background: rgba(255,255,255,.92);
   backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--color-border);
 }
 
@@ -39,8 +63,8 @@ section {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  min-height: 80px;
   gap: 1.5rem;
+  min-height: 80px;
 }
 
 .logo {
@@ -49,6 +73,14 @@ section {
   gap: .75rem;
   text-decoration: none;
   font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.logo img {
+  display: block;
+  width: 42px;
+  height: 42px;
 }
 
 .nav-links {
@@ -58,6 +90,29 @@ section {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.nav-links a {
+  position: relative;
+  text-decoration: none;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition: width var(--transition-fast);
+}
+
+.nav-links a:hover::after,
+.nav-links a:focus-visible::after {
+  width: 100%;
 }
 
 .nav-actions {
@@ -71,11 +126,20 @@ section {
   background: none;
   border: 0;
   font-size: 1.75rem;
+  line-height: 1;
+  cursor: pointer;
 }
 
-/* Hero */
+/* ------------------------------
+   Hero
+------------------------------ */
+
 .hero {
   padding: 5rem 0 6rem;
+  background:
+    radial-gradient(circle at top left, rgba(37,99,235,.10), transparent 30%),
+    radial-gradient(circle at top right, rgba(14,165,233,.08), transparent 28%),
+    #f8fafc;
 }
 
 .hero-grid {
@@ -85,17 +149,25 @@ section {
   align-items: center;
 }
 
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
 .hero-content h1 {
-  font-size: clamp(2.5rem, 5vw, 4.5rem);
-  line-height: 1.05;
   margin: 1rem 0 1.25rem;
+  font-size: clamp(2.75rem, 5vw, 4.75rem);
+  line-height: 1.03;
+  letter-spacing: -0.04em;
 }
 
 .hero-content p {
   max-width: 620px;
-  line-height: 1.8;
+  margin: 0 0 2rem;
   color: var(--text-secondary);
-  margin-bottom: 2rem;
+  line-height: 1.85;
+  font-size: 1.08rem;
 }
 
 .hero-buttons {
@@ -104,32 +176,62 @@ section {
   gap: 1rem;
 }
 
+.hero-image {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
 .hero-image img {
   width: 100%;
+  max-width: 620px;
   height: auto;
   display: block;
 }
 
-/* Section grids */
-.card-grid,
+/* ------------------------------
+   Calculator
+------------------------------ */
+
+.calculator-section {
+  background: #ffffff;
+}
+
+.calculator-card {
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+#ageCalculatorForm {
+  margin-top: 1.5rem;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* ------------------------------
+   Dashboard / Statistics / Cards
+------------------------------ */
+
 .dashboard-grid,
 .stats-grid,
-.footer-grid {
+.card-grid {
   display: grid;
   gap: 1.5rem;
 }
 
 .dashboard-grid,
-.stats-grid,
-.card-grid {
+.stats-grid {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
 
-.footer-grid {
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+.card-grid {
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
 }
 
-/* Cards */
 .dashboard-card,
 .stats-card,
 .feature-card,
@@ -139,16 +241,17 @@ section {
   border: 1px solid var(--color-border);
   border-radius: 18px;
   padding: 2rem;
-  box-shadow: 0 10px 30px rgba(15,23,42,.06);
+  box-shadow: 0 10px 30px rgba(15,23,42,.05);
 }
 
 .dashboard-label {
   display: block;
-  font-size: .85rem;
-  color: var(--text-muted);
   margin-bottom: .5rem;
+  font-size: .78rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: .04em;
+  letter-spacing: .08em;
+  color: var(--text-muted);
 }
 
 .dashboard-card h3,
@@ -158,17 +261,172 @@ section {
   line-height: 1;
 }
 
-/* Buttons in forms */
-.form-actions {
-  display: flex;
-  gap: 1rem;
-  flex-wrap: wrap;
+.stats-card h3,
+.feature-card h3,
+.download-card h2 {
+  margin-top: 0;
 }
 
-/* Footer */
+.stats-card p {
+  color: var(--color-primary);
+}
+
+.feature-card p,
+.download-card p {
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+.feature-card {
+  text-align: left;
+}
+
+/* ------------------------------
+   Why MyAge
+------------------------------ */
+
+.why-section {
+  background: #f8fafc;
+}
+
+.feature-list {
+  list-style: none;
+  margin: 1.75rem 0 0;
+  padding: 0;
+}
+
+.feature-list li {
+  padding: .65rem 0;
+  color: var(--text-secondary);
+}
+
+/* ------------------------------
+   Tools
+------------------------------ */
+
+.tools-section {
+  background: #ffffff;
+}
+
+/* ------------------------------
+   FAQ
+------------------------------ */
+
+.faq-section {
+  background: #f8fafc;
+}
+
+.accordion {
+  display: grid;
+  gap: 1rem;
+}
+
+.accordion-item {
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 10px 30px rgba(15,23,42,.04);
+}
+
+.accordion-header {
+  width: 100%;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.accordion-body {
+  margin-top: 1rem;
+}
+
+.accordion-body p {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.75;
+}
+
+/* ------------------------------
+   Download / Newsletter / CTA
+------------------------------ */
+
+.download-section,
+.newsletter-section,
+.cta-section {
+  background: #ffffff;
+}
+
+.download-card {
+  text-align: center;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.download-card .hero-buttons {
+  justify-content: center;
+}
+
+.newsletter-form {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.newsletter-form .form-group {
+  margin-bottom: 1rem;
+}
+
+.cta-section .download-card {
+  padding: 2.5rem;
+}
+
+/* ------------------------------
+   Footer
+------------------------------ */
+
 .footer {
-  padding-top: 2rem;
-  border-top: 1px solid var(--color-border);
+  background: #0f172a;
+  color: rgba(255,255,255,.92);
+  padding: 4rem 0 2rem;
+}
+
+.footer .logo,
+.footer a {
+  color: inherit;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.footer-grid h3 {
+  margin: 0 0 1rem;
+}
+
+.footer-grid ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footer-grid li + li {
+  margin-top: .75rem;
+}
+
+.footer-grid a {
+  text-decoration: none;
+  color: rgba(255,255,255,.78);
+}
+
+.footer-grid a:hover,
+.footer-grid a:focus-visible {
+  color: #fff;
 }
 
 .footer-bottom {
@@ -179,7 +437,8 @@ section {
   flex-wrap: wrap;
   margin-top: 2rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--color-border);
+  border-top: 1px solid rgba(255,255,255,.12);
+  color: rgba(255,255,255,.75);
 }
 
 .footer-links {
@@ -188,20 +447,62 @@ section {
   flex-wrap: wrap;
 }
 
-/* Responsive */
+/* ------------------------------
+   Back to top / loader / toast
+------------------------------ */
+
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 999;
+}
+
+#pageLoader[hidden] {
+  display: none !important;
+}
+
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255,255,255,.85);
+  backdrop-filter: blur(8px);
+  z-index: 2000;
+}
+
+.toast-container {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3000;
+  display: grid;
+  gap: .75rem;
+  width: min(360px, calc(100vw - 2rem));
+}
+
+/* ------------------------------
+   Responsive
+------------------------------ */
+
 @media (max-width: 992px) {
   .nav-links {
     display: none;
   }
 
   .nav-toggle {
-    display: block;
+    display: inline-flex;
   }
 
   .hero-grid {
     grid-template-columns: 1fr;
     text-align: center;
     gap: 3rem;
+  }
+
+  .hero-content {
+    align-items: center;
   }
 
   .hero-content p {
@@ -216,7 +517,7 @@ section {
 
 @media (max-width: 768px) {
   section {
-    padding: 4rem 0;
+    padding: var(--home-section-space-sm) 0;
   }
 
   .nav {
@@ -233,7 +534,11 @@ section {
   }
 
   .footer-bottom {
+    justify-content: center;
     text-align: center;
+  }
+
+  .footer-links {
     justify-content: center;
   }
 }
