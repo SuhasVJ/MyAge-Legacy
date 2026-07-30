@@ -1,0 +1,165 @@
+<svg width="900" height="650" viewBox="0 0 900 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+
+    <defs>
+
+        <linearGradient id="bg" x1="0" y1="0" x2="900" y2="650">
+            <stop offset="0%" stop-color="#F8FAFC"/>
+            <stop offset="100%" stop-color="#EEF4FF"/>
+        </linearGradient>
+
+        <linearGradient id="primary" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2563EB"/>
+            <stop offset="100%" stop-color="#60A5FA"/>
+        </linearGradient>
+
+        <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%">
+            <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#00000022"/>
+        </filter>
+
+    </defs>
+
+    <!-- Background -->
+
+    <rect width="900" height="650" rx="40" fill="url(#bg)"/>
+
+    <!-- Main Dashboard -->
+
+    <g filter="url(#shadow)">
+
+        <rect
+                x="90"
+                y="70"
+                width="720"
+                height="500"
+                rx="28"
+                fill="white"/>
+
+    </g>
+
+    <!-- Top Bar -->
+
+    <rect
+            x="90"
+            y="70"
+            width="720"
+            height="72"
+            rx="28"
+            fill="#F8FAFC"/>
+
+    <circle cx="130" cy="106" r="7" fill="#EF4444"/>
+    <circle cx="155" cy="106" r="7" fill="#F59E0B"/>
+    <circle cx="180" cy="106" r="7" fill="#10B981"/>
+
+    <rect
+            x="560"
+            y="92"
+            width="190"
+            height="28"
+            rx="14"
+            fill="#E5E7EB"/>
+
+    <!-- Left Cards -->
+
+    <rect x="130" y="180" width="170" height="120" rx="20" fill="#F8FAFC"/>
+
+    <text x="155" y="215"
+          font-size="18"
+          font-family="Inter"
+          fill="#64748B">
+        Years
+    </text>
+
+    <text x="155" y="270"
+          font-size="46"
+          font-weight="700"
+          font-family="Inter"
+          fill="#0F172A">
+        27
+    </text>
+
+    <rect x="330" y="180" width="170" height="120" rx="20" fill="#F8FAFC"/>
+
+    <text x="355" y="215"
+          font-size="18"
+          font-family="Inter"
+          fill="#64748B">
+        Months
+    </text>
+
+    <text x="355" y="270"
+          font-size="46"
+          font-weight="700"
+          font-family="Inter"
+          fill="#0F172A">
+        332
+    </text>
+
+    <rect x="530" y="180" width="170" height="120" rx="20" fill="#F8FAFC"/>
+
+    <text x="555" y="215"
+          font-size="18"
+          font-family="Inter"
+          fill="#64748B">
+        Days
+    </text>
+
+    <text x="555" y="270"
+          font-size="46"
+          font-weight="700"
+          font-family="Inter"
+          fill="#0F172A">
+        10K+
+    </text>
+
+    <!-- Analytics Card -->
+
+    <rect
+            x="130"
+            y="335"
+            width="570"
+            height="180"
+            rx="24"
+            fill="#F8FAFC"/>
+
+    <text
+            x="160"
+            y="370"
+            font-size="20"
+            font-weight="600"
+            font-family="Inter"
+            fill="#0F172A">
+
+        Life Progress
+
+    </text>
+
+    <!-- Chart -->
+
+    <polyline
+            points="
+170,455
+230,420
+300,430
+370,360
+450,390
+530,310
+620,330
+670,250"
+
+            fill="none"
+            stroke="url(#primary)"
+            stroke-width="6"
+            stroke-linecap="round"
+            stroke-linejoin="round"/>
+
+    <circle cx="670" cy="250" r="8" fill="#2563EB"/>
+
+    <!-- Bars -->
+
+    <rect x="735" y="335" width="35" height="150" rx="8" fill="#DBEAFE"/>
+    <rect x="735" y="390" width="35" height="95" rx="8" fill="url(#primary)"/>
+
+    <rect x="780" y="360" width="35" height="125" rx="8" fill="#DBEAFE"/>
+    <rect x="780" y="405" width="35" height="80" rx="8" fill="url(#primary)"/>
+
+</svg>
