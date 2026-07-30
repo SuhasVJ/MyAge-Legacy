@@ -1,29 +1,28 @@
-@layer reset, base, layout, components, utilities;
-
 /* Core */
-@import url("./core/variables.css");
-@import url("./core/reset.css");
-@import url("./core/typography.css");
+@import "./core/variables.css";
+@import "./core/reset.css";
+@import "./core/typography.css";
 
 /* Layout */
-@import url("./layout/layout.css");
-@import url("./layout/responsive.css");
+@import "./layout/layout.css";
+@import "./layout/responsive.css";
 
 /* Components */
-@import url("./components/navigation.css");
-@import url("./components/buttons.css");
-@import url("./components/cards.css");
-@import url("./components/forms.css");
-@import url("./components/accordion.css");
-@import url("./components/badges.css");
-@import url("./components/footer.css");
-@import url("./components/modal.css");
-@import url("./components/alerts.css");
-@import url("./components/loader.css");
-@import url("./components/tooltip.css");
+@import "./components/navigation.css";
+@import "./components/buttons.css";
+@import "./components/cards.css";
+@import "./components/forms.css";
+@import "./components/footer.css";
+@import "./components/accordion.css";
+@import "./components/badges.css";
+@import "./components/modal.css";
+@import "./components/alerts.css";
+@import "./components/loader.css";
+@import "./components/tooltip.css";
 
 /* Utilities */
-@import url("./utilities.css");
+@import "./utilities.css";
+@import "./animations.css";
 
-/* Animations */
-@import url("./animations.css");
+/* Pages - KEEP THIS LAST */
+@import "./pages/home.css";
