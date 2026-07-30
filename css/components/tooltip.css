@@ -1,0 +1,355 @@
+/* ==========================================================================
+   MyAge 2.0
+   Tooltip
+   Version : 1.0
+   ========================================================================== */
+
+@layer components {
+
+/* ==========================================================================
+   Tooltip Wrapper
+   ========================================================================== */
+
+.tooltip {
+
+    position: relative;
+
+    display: inline-flex;
+
+    align-items: center;
+
+}
+
+/* ==========================================================================
+   Tooltip Content
+   ========================================================================== */
+
+.tooltip-content {
+
+    position: absolute;
+
+    z-index: var(--z-tooltip);
+
+    min-width: max-content;
+
+    max-width: 280px;
+
+    padding: .6rem .9rem;
+
+    border-radius: var(--radius-md);
+
+    background: #1f2937;
+
+    color: var(--text-white);
+
+    font-size: var(--font-xs);
+
+    line-height: 1.4;
+
+    text-align: center;
+
+    white-space: normal;
+
+    pointer-events: none;
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transform: translateY(6px);
+
+    transition:
+        opacity var(--transition-fast),
+        transform var(--transition-fast),
+        visibility var(--transition-fast);
+
+}
+
+/* ==========================================================================
+   Show Tooltip
+   ========================================================================== */
+
+.tooltip:hover .tooltip-content,
+.tooltip:focus-within .tooltip-content {
+
+    opacity: 1;
+
+    visibility: visible;
+
+}
+
+/* ==========================================================================
+   Arrow
+   ========================================================================== */
+
+.tooltip-content::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 10px;
+    height: 10px;
+
+    background: inherit;
+
+    transform: rotate(45deg);
+
+}
+
+/* ==========================================================================
+   Top
+   ========================================================================== */
+
+.tooltip-top .tooltip-content {
+
+    bottom: calc(100% + 12px);
+
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        translateY(6px);
+
+}
+
+.tooltip-top:hover .tooltip-content,
+.tooltip-top:focus-within .tooltip-content {
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+.tooltip-top .tooltip-content::after {
+
+    top: 100%;
+
+    left: 50%;
+
+    margin-left: -5px;
+
+    margin-top: -5px;
+
+}
+
+/* ==========================================================================
+   Bottom
+   ========================================================================== */
+
+.tooltip-bottom .tooltip-content {
+
+    top: calc(100% + 12px);
+
+    left: 50%;
+
+    transform:
+        translateX(-50%)
+        translateY(-6px);
+
+}
+
+.tooltip-bottom:hover .tooltip-content,
+.tooltip-bottom:focus-within .tooltip-content {
+
+    transform:
+        translateX(-50%)
+        translateY(0);
+
+}
+
+.tooltip-bottom .tooltip-content::after {
+
+    bottom: 100%;
+
+    left: 50%;
+
+    margin-left: -5px;
+
+    margin-bottom: -5px;
+
+}
+
+/* ==========================================================================
+   Left
+   ========================================================================== */
+
+.tooltip-left .tooltip-content {
+
+    right: calc(100% + 12px);
+
+    top: 50%;
+
+    transform:
+        translateX(6px)
+        translateY(-50%);
+
+}
+
+.tooltip-left:hover .tooltip-content,
+.tooltip-left:focus-within .tooltip-content {
+
+    transform:
+        translateX(0)
+        translateY(-50%);
+
+}
+
+.tooltip-left .tooltip-content::after {
+
+    left: 100%;
+
+    top: 50%;
+
+    margin-top: -5px;
+
+    margin-left: -5px;
+
+}
+
+/* ==========================================================================
+   Right
+   ========================================================================== */
+
+.tooltip-right .tooltip-content {
+
+    left: calc(100% + 12px);
+
+    top: 50%;
+
+    transform:
+        translateX(-6px)
+        translateY(-50%);
+
+}
+
+.tooltip-right:hover .tooltip-content,
+.tooltip-right:focus-within .tooltip-content {
+
+    transform:
+        translateX(0)
+        translateY(-50%);
+
+}
+
+.tooltip-right .tooltip-content::after {
+
+    right: 100%;
+
+    top: 50%;
+
+    margin-top: -5px;
+
+    margin-right: -5px;
+
+}
+
+/* ==========================================================================
+   Themes
+   ========================================================================== */
+
+.tooltip-light .tooltip-content {
+
+    background: var(--color-surface);
+
+    color: var(--text-primary);
+
+    border: 1px solid var(--color-border);
+
+    box-shadow: var(--shadow-md);
+
+}
+
+.tooltip-primary .tooltip-content {
+
+    background: var(--color-primary);
+
+}
+
+/* ==========================================================================
+   Sizes
+   ========================================================================== */
+
+.tooltip-sm .tooltip-content {
+
+    padding: .45rem .65rem;
+
+    font-size: .70rem;
+
+}
+
+.tooltip-lg .tooltip-content {
+
+    padding: .9rem 1.2rem;
+
+    font-size: var(--font-sm);
+
+    max-width: 340px;
+
+}
+
+/* ==========================================================================
+   Multiline
+   ========================================================================== */
+
+.tooltip-wrap .tooltip-content {
+
+    white-space: normal;
+
+}
+
+/* ==========================================================================
+   No Arrow
+   ========================================================================== */
+
+.tooltip-no-arrow .tooltip-content::after {
+
+    display: none;
+
+}
+
+/* ==========================================================================
+   Disabled
+   ========================================================================== */
+
+.tooltip-disabled:hover .tooltip-content,
+.tooltip-disabled:focus-within .tooltip-content {
+
+    opacity: 0;
+
+    visibility: hidden;
+
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width:768px){
+
+    .tooltip-content{
+
+        max-width:220px;
+
+        font-size:.70rem;
+
+    }
+
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce){
+
+    .tooltip-content{
+
+        transition:none;
+
+    }
+
+}
+
+}

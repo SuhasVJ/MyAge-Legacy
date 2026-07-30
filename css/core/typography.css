@@ -1,0 +1,281 @@
+/* ==========================================================================
+   MyAge 2.0
+   Typography
+   Version : 1.0
+   ========================================================================== */
+
+/* ==========================================================================
+   Base Typography
+   ========================================================================== */
+
+body {
+    font-family: var(--font-family);
+    font-size: var(--font-md);
+    font-weight: var(--weight-normal);
+    line-height: var(--line-normal);
+    color: var(--text-primary);
+    background-color: var(--color-background);
+}
+
+/* ==========================================================================
+   Headings
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--text-primary);
+    font-weight: var(--weight-bold);
+    line-height: var(--line-tight);
+    letter-spacing: -0.02em;
+}
+
+h1 {
+    font-size: var(--font-5xl);
+}
+
+h2 {
+    font-size: var(--font-4xl);
+}
+
+h3 {
+    font-size: var(--font-3xl);
+}
+
+h4 {
+    font-size: var(--font-2xl);
+}
+
+h5 {
+    font-size: var(--font-xl);
+}
+
+h6 {
+    font-size: var(--font-lg);
+}
+
+/* ==========================================================================
+   Paragraphs
+   ========================================================================== */
+
+p {
+    color: var(--text-secondary);
+    margin-bottom: var(--space-4);
+}
+
+/* ==========================================================================
+   Links
+   ========================================================================== */
+
+a {
+    color: var(--color-primary);
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* ==========================================================================
+   Labels
+   ========================================================================== */
+
+label {
+    display: inline-block;
+    margin-bottom: var(--space-2);
+    font-size: var(--font-sm);
+    font-weight: var(--weight-semibold);
+    color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Form Elements
+   ========================================================================== */
+
+input,
+textarea,
+select {
+    width: 100%;
+    font-size: var(--font-md);
+    color: var(--text-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+/* ==========================================================================
+   Small Text
+   ========================================================================== */
+
+small {
+    font-size: var(--font-sm);
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Strong & Bold
+   ========================================================================== */
+
+strong,
+b {
+    font-weight: var(--weight-bold);
+}
+
+/* ==========================================================================
+   Lists
+   ========================================================================== */
+
+ul,
+ol {
+    margin-bottom: var(--space-4);
+}
+
+/* ==========================================================================
+   Utility Classes
+   ========================================================================== */
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.text-primary {
+    color: var(--text-primary);
+}
+
+.text-secondary {
+    color: var(--text-secondary);
+}
+
+.text-muted {
+    color: var(--text-muted);
+}
+
+.text-white {
+    color: var(--text-white);
+}
+
+/* ==========================================================================
+   Hero Title
+   ========================================================================== */
+
+.hero-title {
+    font-size: clamp(2.8rem, 6vw, 4.5rem);
+    font-weight: var(--weight-extra-bold);
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+    margin-bottom: var(--space-5);
+}
+
+.hero-title span {
+    color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Hero Description
+   ========================================================================== */
+
+.hero-description {
+    max-width: 640px;
+    font-size: var(--font-xl);
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: var(--space-6);
+}
+
+/* ==========================================================================
+   Section Heading
+   ========================================================================== */
+
+.section-title {
+    margin-bottom: var(--space-3);
+    text-align: center;
+}
+
+.section-subtitle {
+    max-width: 700px;
+    margin: 0 auto var(--space-7);
+    text-align: center;
+    color: var(--text-muted);
+    font-size: var(--font-lg);
+}
+
+/* ==========================================================================
+   Badge
+   ========================================================================== */
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+
+    padding: 0.5rem 1rem;
+
+    border-radius: var(--radius-pill);
+
+    background: var(--color-surface-alt);
+
+    color: var(--color-primary);
+
+    font-size: var(--font-sm);
+
+    font-weight: var(--weight-semibold);
+}
+
+/* ==========================================================================
+   Gradient Text
+   ========================================================================== */
+
+.text-gradient {
+    background: linear-gradient(
+        90deg,
+        var(--color-primary),
+        var(--color-primary-light)
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    background-clip: text;
+}
+
+/* ==========================================================================
+   Responsive Typography
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    h1 {
+        font-size: var(--font-4xl);
+    }
+
+    h2 {
+        font-size: var(--font-3xl);
+    }
+
+    .hero-title {
+        font-size: clamp(2.2rem, 8vw, 3.5rem);
+    }
+
+    .hero-description {
+        font-size: var(--font-lg);
+    }
+
+    .section-subtitle {
+        font-size: var(--font-md);
+    }
+
+}

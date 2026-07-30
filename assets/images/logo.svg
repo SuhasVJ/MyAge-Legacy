@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 128 128"
+    width="128"
+    height="128"
+    role="img"
+    aria-labelledby="logoTitle logoDesc">
+
+    <title id="logoTitle">MyAge Logo</title>
+    <desc id="logoDesc">
+        Minimal logo representing age and time.
+    </desc>
+
+    <!-- Background -->
+
+    <rect
+        x="8"
+        y="8"
+        width="112"
+        height="112"
+        rx="28"
+        fill="#2563EB"/>
+
+    <!-- Calendar Tabs -->
+
+    <rect
+        x="34"
+        y="18"
+        width="10"
+        height="18"
+        rx="5"
+        fill="#FFFFFF"/>
+
+    <rect
+        x="84"
+        y="18"
+        width="10"
+        height="18"
+        rx="5"
+        fill="#FFFFFF"/>
+
+    <!-- Letter M -->
+
+    <path
+        d="
+            M32 92
+            V42
+            L50 66
+            L64 48
+            L78 66
+            L96 42
+            V92
+        "
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="8"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+    <!-- Clock -->
+
+    <circle
+        cx="64"
+        cy="80"
+        r="14"
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="4"/>
+
+    <line
+        x1="64"
+        y1="80"
+        x2="64"
+        y2="72"
+        stroke="#FFFFFF"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+    <line
+        x1="64"
+        y1="80"
+        x2="71"
+        y2="84"
+        stroke="#FFFFFF"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+</svg>
