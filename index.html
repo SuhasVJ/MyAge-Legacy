@@ -1,1291 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
-    <!-- ==========================================================
-         Basic Meta
-    =========================================================== -->
-
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>MyAge - Free Online Age Calculator | Calculate Your Exact Age</title>
+    <title>MyAge | Your Time. Your Story.</title>
 
-    <meta name="description"
-          content="Calculate your exact age in years, months, weeks, days, hours and minutes. Discover life statistics, birthday countdown and much more with MyAge.">
+    <meta name="description" content="MyAge is building a beautiful new way to understand time. Discover your age, celebrate your milestones, and explore your life's journey.">
 
-    <meta name="keywords"
-          content="Age Calculator, Birthday Calculator, Date Difference, Age in Days, Age in Months, MyAge">
+    <meta name="theme-color" content="#2563EB">
 
-    <meta name="author"
-          content="MyAge">
+    <link rel="icon" href="favicon.ico">
 
-    <meta name="robots"
-          content="index, follow">
+    <style>
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+        }
 
-    <meta name="theme-color"
-          content="#2563eb">
+        body{
+            font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+            background:#F8FAFC;
+            color:#0F172A;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            min-height:100vh;
+            padding:2rem;
+        }
 
-    <meta name="color-scheme"
-          content="light">
+        .container{
+            max-width:720px;
+            text-align:center;
+        }
 
-    <!-- ==========================================================
-         Canonical
-    =========================================================== -->
+        .logo{
+            font-size:3rem;
+            font-weight:800;
+            color:#2563EB;
+            margin-bottom:2rem;
+            letter-spacing:-1px;
+        }
 
-    <link rel="canonical"
-          href="https://myage.co.in/">
+        h1{
+            font-size:clamp(2.5rem,6vw,4.5rem);
+            line-height:1.05;
+            font-weight:800;
+            margin-bottom:1rem;
+            letter-spacing:-2px;
+        }
 
-    <!-- ==========================================================
-         Favicon
-    =========================================================== -->
+        .tagline{
+            color:#2563EB;
+        }
 
-    <link rel="icon"
-          href="favicon.ico">
+        p{
+            color:#64748B;
+            font-size:1.2rem;
+            line-height:1.8;
+            margin:2rem auto;
+            max-width:620px;
+        }
 
-    <link rel="apple-touch-icon"
-          href="assets/images/apple-touch-icon.png">
+        .badge{
+            display:inline-block;
+            padding:.6rem 1rem;
+            border-radius:999px;
+            background:#DBEAFE;
+            color:#2563EB;
+            font-size:.9rem;
+            font-weight:600;
+            margin-bottom:2rem;
+        }
 
-    <!-- ==========================================================
-         Manifest
-    =========================================================== -->
+        .launching{
+            display:inline-block;
+            margin-top:2rem;
+            padding:.9rem 1.8rem;
+            background:#2563EB;
+            color:white;
+            border-radius:999px;
+            font-weight:700;
+            box-shadow:0 10px 25px rgba(37,99,235,.25);
+        }
 
-    <link rel="manifest"
-          href="manifest.json">
+        .quote{
+            margin-top:4rem;
+            font-size:1rem;
+            color:#94A3B8;
+            font-style:italic;
+        }
 
-    <!-- ==========================================================
-         Open Graph
-    =========================================================== -->
+        footer{
+            margin-top:5rem;
+            color:#94A3B8;
+            font-size:.9rem;
+        }
 
-    <meta property="og:type"
-          content="website">
+        @media(max-width:768px){
 
-    <meta property="og:title"
-          content="MyAge - Free Online Age Calculator">
+            h1{
+                font-size:2.7rem;
+            }
 
-    <meta property="og:description"
-          content="Calculate your exact age and discover interesting life statistics.">
+            p{
+                font-size:1.05rem;
+            }
 
-    <meta property="og:url"
-          content="https://myage.co.in/">
+            .logo{
+                font-size:2.5rem;
+            }
 
-    <meta property="og:site_name"
-          content="MyAge">
+        }
 
-    <meta property="og:image"
-          content="https://myage.co.in/assets/images/og-image.png">
-
-    <!-- ==========================================================
-         Twitter
-    =========================================================== -->
-
-    <meta name="twitter:card"
-          content="summary_large_image">
-
-    <meta name="twitter:title"
-          content="MyAge">
-
-    <meta name="twitter:description"
-          content="Calculate your exact age online.">
-
-    <meta name="twitter:image"
-          content="https://myage.co.in/assets/images/og-image.png">
-
-    <!-- ==========================================================
-         Fonts
-    =========================================================== -->
-
-    <link rel="preconnect"
-          href="https://fonts.googleapis.com">
-
-    <link rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossorigin>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
-          rel="stylesheet">
-
-    <!-- ==========================================================
-         CSS
-    =========================================================== -->
-
-    <link rel="stylesheet"
-          href="css/style.css">
-    <link rel="stylesheet" href="css/pages/home.css">
-
-    <!-- ==========================================================
-         Structured Data
-    =========================================================== -->
-
-    <script type="application/ld+json">
-    {
-      "@context":"https://schema.org",
-      "@type":"WebApplication",
-      "name":"MyAge",
-      "url":"https://myage.co.in",
-      "applicationCategory":"UtilitiesApplication",
-      "operatingSystem":"All",
-      "description":"Free online age calculator that calculates age in years, months, weeks, days, hours and minutes."
-    }
-    </script>
-
+    </style>
 </head>
-
 <body>
 
-<!-- ==========================================================
-     Skip Navigation
-=========================================================== -->
+<div class="container">
 
-
-
-
-<!-- ==========================================================
-     Header
-=========================================================== -->
-
-<header class="header">
-  <div class="container">
-    <nav class="nav" aria-label="Primary Navigation">
-      <a href="/" class="logo" aria-label="MyAge Home">
-        <img src="assets/images/logo.svg" alt="MyAge Logo" width="42" height="42">
-        <span>MyAge</span>
-      </a>
-
-      <ul class="nav-links">
-        <li><a href="#features">Features</a></li>
-        <li><a href="#statistics">Statistics</a></li>
-        <li><a href="#tools">Tools</a></li>
-        <li><a href="#faq">FAQ</a></li>
-      </ul>
-
-      <div class="nav-actions">
-        <a href="#calculator" class="btn btn-primary">Calculate Now</a>
-      </div>
-
-      <button class="nav-toggle" aria-label="Open navigation" aria-expanded="false">☰</button>
-    </nav>
-  </div>
-</header>
-
-<!-- ==========================================================
-     Main
-=========================================================== -->
-
-<main id="main-content">
-
-<!-- ==========================================================
-     Hero
-=========================================================== -->
-
-<section class="hero">
-
-    <div class="container hero-grid">
-
-        <!-- Left -->
-
-        <div class="hero-content">
-
-            <span class="badge badge-primary">
-
-                🎉 Free Online Age Calculator
-
-            </span>
-
-            <h1>
-
-                Know Your Age.
-                <br>
-                Understand Your Journey.
-
-            </h1>
-
-            <p>
-
-                Calculate your exact age in years,
-                months, weeks, days, hours and minutes.
-                Explore life statistics and discover
-                fascinating insights about your journey.
-
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#calculator"
-                   class="btn btn-primary btn-lg">
-
-                    Calculate Age
-
-                </a>
-
-                <a href="#features"
-                   class="btn btn-outline btn-lg">
-
-                    Learn More
-
-                </a>
-
-            </div>
-
-        </div>
-
-        <!-- Right -->
-
-        <div class="hero-image">
-
-            <img
-                src="assets/images/hero.svg"
-                alt="Age Dashboard Illustration"
-                width="640"
-                height="500">
-
-        </div>
-
+    <div class="badge">
+        🚀 MyAge v3.0
     </div>
 
-</section>
-
-<!-- ==========================================================
-     Calculator
-=========================================================== -->
-
-<section id="calculator"
-         class="calculator-section">
-
-    <div class="container">
-
-        <div class="calculator-card">
-
-            <header class="section-header">
-
-                <h2>
-
-                    Calculate Your Age
-
-                </h2>
-
-                <p>
-
-                    Enter your birth date to calculate your exact age.
-
-                </p>
-
-            </header>
-
-            <form id="ageCalculatorForm"
-                  novalidate>
-
-                <div class="form-group">
-
-                    <label for="birthDate">
-
-                        Date of Birth
-
-                    </label>
-
-                    <input
-                        id="birthDate"
-                        name="birthDate"
-                        type="date"
-                        required>
-
-                </div>
-
-                <div class="form-actions">
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary btn-lg">
-
-                        Calculate Age
-
-                    </button>
-
-                    <button
-                        type="reset"
-                        class="btn btn-secondary">
-
-                        Reset
-
-                    </button>
-
-                </div>
-
-            </form>
-
-        </div>
-
+    <div class="logo">
+        MyAge
     </div>
 
-</section>
+    <h1>
+        Your Time.<br>
+        <span class="tagline">Your Story.</span>
+    </h1>
 
-<!-- ==========================================================
-     Dashboard Preview
-=========================================================== -->
+    <p>
+        We're building a beautiful new way to understand time.
+        Discover your age, celebrate your milestones,
+        and explore your life's journey through an experience
+        designed with care.
+    </p>
 
-<section id="dashboard" class="dashboard-section">
-
-    <div class="container">
-
-        <header class="section-header">
-
-            <span class="badge badge-primary">
-                Dashboard Preview
-            </span>
-
-            <h2>
-                More Than an Age Calculator
-            </h2>
-
-            <p>
-                MyAge transforms your birth date into meaningful insights,
-                milestones, and life statistics.
-            </p>
-
-        </header>
-
-        <div class="dashboard-grid">
-
-            <article class="dashboard-card">
-
-                <span class="dashboard-label">Years</span>
-
-                <h3 id="ageYears">--</h3>
-
-                <p>Your completed years.</p>
-
-            </article>
-
-            <article class="dashboard-card">
-
-                <span class="dashboard-label">Months</span>
-
-                <h3 id="ageMonths">--</h3>
-
-                <p>Total months lived.</p>
-
-            </article>
-
-            <article class="dashboard-card">
-
-                <span class="dashboard-label">Weeks</span>
-
-                <h3 id="ageWeeks">--</h3>
-
-                <p>Total weeks completed.</p>
-
-            </article>
-
-            <article class="dashboard-card">
-
-                <span class="dashboard-label">Days</span>
-
-                <h3 id="ageDays">--</h3>
-
-                <p>Total days since birth.</p>
-
-            </article>
-
-            <article class="dashboard-card">
-
-                <span class="dashboard-label">Next Birthday</span>
-
-                <h3 id="birthdayCountdown">--</h3>
-
-                <p>Days remaining.</p>
-
-            </article>
-
-            <article class="dashboard-card">
-
-                <span class="dashboard-label">Zodiac</span>
-
-                <h3 id="zodiacSign">--</h3>
-
-                <p>Your zodiac sign.</p>
-
-            </article>
-
-        </div>
-
+    <div class="launching">
+        Launching Soon
     </div>
 
-</section>
-
-<!-- ==========================================================
-     Life Statistics
-=========================================================== -->
-
-<section id="statistics" class="statistics-section">
-
-    <div class="container">
-
-        <header class="section-header">
-
-            <span class="badge badge-secondary">
-
-                Life Statistics
-
-            </span>
-
-            <h2>
-
-                Every Moment Counts
-
-            </h2>
-
-            <p>
-
-                Explore fascinating numbers that represent your life journey.
-
-            </p>
-
-        </header>
-
-        <div class="stats-grid">
-
-            <article class="stats-card">
-
-                <h3>Total Hours</h3>
-
-                <p id="totalHours">--</p>
-
-            </article>
-
-            <article class="stats-card">
-
-                <h3>Total Minutes</h3>
-
-                <p id="totalMinutes">--</p>
-
-            </article>
-
-            <article class="stats-card">
-
-                <h3>Total Seconds</h3>
-
-                <p id="totalSeconds">--</p>
-
-            </article>
-
-            <article class="stats-card">
-
-                <h3>Estimated Heartbeats</h3>
-
-                <p id="heartBeats">--</p>
-
-            </article>
-
-            <article class="stats-card">
-
-                <h3>Estimated Breaths</h3>
-
-                <p id="breaths">--</p>
-
-            </article>
-
-            <article class="stats-card">
-
-                <h3>Estimated Sleep</h3>
-
-                <p id="sleepTime">--</p>
-
-            </article>
-
-        </div>
-
+    <div class="quote">
+        “Every story begins with a single moment. This is ours.”
     </div>
 
-</section>
-
-<!-- ==========================================================
-     Features
-=========================================================== -->
-
-<section id="features" class="features-section">
-
-    <div class="container">
-
-        <header class="section-header">
-
-            <span class="badge badge-primary">
-
-                Features
-
-            </span>
-
-            <h2>
-
-                Everything You Need in One Place
-
-            </h2>
-
-            <p>
-
-                Fast, accurate, secure, and designed for everyone.
-
-            </p>
-
-        </header>
-
-        <div class="card-grid">
-
-            <article class="feature-card">
-
-                <h3>Accurate Age Calculation</h3>
-
-                <p>
-                    Calculate your exact age in years, months, weeks,
-                    days, hours, minutes, and seconds.
-                </p>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Birthday Countdown</h3>
-
-                <p>
-                    Find out how many days remain until your next birthday.
-                </p>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Life Statistics</h3>
-
-                <p>
-                    Explore interesting facts like total hours, heartbeats,
-                    breaths, and more.
-                </p>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Privacy First</h3>
-
-                <p>
-                    Your calculations happen locally in your browser.
-                    No personal information is stored.
-                </p>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Responsive Design</h3>
-
-                <p>
-                    Works beautifully on desktops, tablets, and smartphones.
-                </p>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Completely Free</h3>
-
-                <p>
-                    No subscriptions, registrations, or hidden charges.
-                </p>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================================
-     Why MyAge
-=========================================================== -->
-
-<section class="why-section">
-
-    <div class="container">
-
-        <div class="hero-grid">
-
-            <div>
-
-                <span class="badge badge-secondary">
-
-                    Why Choose MyAge
-
-                </span>
-
-                <h2>
-
-                    Built for Accuracy.
-                    Designed for Everyone.
-
-                </h2>
-
-                <p>
-
-                    MyAge combines a clean interface, reliable calculations,
-                    accessibility, and privacy-first design to deliver a
-                    professional experience across every device.
-
-                </p>
-
-                <ul class="feature-list">
-
-                    <li>✔ Precise date calculations</li>
-
-                    <li>✔ Modern Apple-inspired interface</li>
-
-                    <li>✔ Lightweight and fast</li>
-
-                    <li>✔ SEO & PWA ready</li>
-
-                    <li>✔ Accessible (WCAG friendly)</li>
-
-                    <li>✔ Mobile-first responsive layout</li>
-
-                </ul>
-
-            </div>
-
-            <div class="hero-image">
-
-                <img
-                    src="assets/images/dashboard-preview.svg"
-                    alt="Dashboard Preview"
-                    width="560"
-                    height="420">
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-<!-- ==========================================================
-     Upcoming Tools
-=========================================================== -->
-
-<section id="tools" class="tools-section">
-
-    <div class="container">
-
-        <header class="section-header">
-
-            <span class="badge badge-primary">
-                Coming Soon
-            </span>
-
-            <h2>
-                More Smart Calculators
-            </h2>
-
-            <p>
-                MyAge is growing into a complete collection of date and age
-                calculation tools.
-            </p>
-
-        </header>
-
-        <div class="card-grid">
-
-            <article class="feature-card">
-
-                <h3>Date Difference Calculator</h3>
-
-                <p>
-                    Calculate the exact difference between any two dates.
-                </p>
-
-                <span class="badge badge-secondary">
-                    Coming Soon
-                </span>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Work Experience Calculator</h3>
-
-                <p>
-                    Instantly calculate your professional experience.
-                </p>
-
-                <span class="badge badge-secondary">
-                    Coming Soon
-                </span>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Retirement Planner</h3>
-
-                <p>
-                    Estimate your retirement age and remaining working years.
-                </p>
-
-                <span class="badge badge-secondary">
-                    Coming Soon
-                </span>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Anniversary Calculator</h3>
-
-                <p>
-                    Never miss an important anniversary again.
-                </p>
-
-                <span class="badge badge-secondary">
-                    Coming Soon
-                </span>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Baby Age Calculator</h3>
-
-                <p>
-                    Track a baby's age in months, weeks and days.
-                </p>
-
-                <span class="badge badge-secondary">
-                    Coming Soon
-                </span>
-
-            </article>
-
-            <article class="feature-card">
-
-                <h3>Pet Age Calculator</h3>
-
-                <p>
-                    Convert your pet's age into equivalent human years.
-                </p>
-
-                <span class="badge badge-secondary">
-                    Coming Soon
-                </span>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================================
-     FAQ
-=========================================================== -->
-
-<section id="faq" class="faq-section">
-
-    <div class="container">
-
-        <header class="section-header">
-
-            <span class="badge badge-primary">
-                Frequently Asked Questions
-            </span>
-
-            <h2>
-                Everything You Need to Know
-            </h2>
-
-        </header>
-
-        <div class="accordion">
-
-            <article class="accordion-item">
-
-                <button class="accordion-header">
-
-                    How accurate is MyAge?
-
-                </button>
-
-                <div class="accordion-body">
-
-                    <p>
-
-                        MyAge calculates your exact age using the current date,
-                        including leap years for improved accuracy.
-
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="accordion-item">
-
-                <button class="accordion-header">
-
-                    Is MyAge free?
-
-                </button>
-
-                <div class="accordion-body">
-
-                    <p>
-
-                        Yes. MyAge is completely free to use.
-
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="accordion-item">
-
-                <button class="accordion-header">
-
-                    Is my data stored?
-
-                </button>
-
-                <div class="accordion-body">
-
-                    <p>
-
-                        No. Your calculations happen locally inside your browser.
-
-                    </p>
-
-                </div>
-
-            </article>
-
-            <article class="accordion-item">
-
-                <button class="accordion-header">
-
-                    Can I use MyAge on my phone?
-
-                </button>
-
-                <div class="accordion-body">
-
-                    <p>
-
-                        Yes. MyAge is fully responsive and works on desktops,
-                        tablets and smartphones.
-
-                    </p>
-
-                </div>
-
-            </article>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================================
-     Download App
-=========================================================== -->
-
-<section id="download" class="download-section">
-
-    <div class="container">
-
-        <div class="download-card">
-
-            <span class="badge badge-success">
-
-                Mobile Apps
-
-            </span>
-
-            <h2>
-
-                Take MyAge Everywhere
-
-            </h2>
-
-            <p>
-
-                Android and iOS applications are coming soon with even more
-                personalized insights and reminders.
-
-            </p>
-
-            <div class="hero-buttons">
-
-                <a href="#"
-                   class="btn btn-secondary">
-
-                    Google Play
-                    <small>(Coming Soon)</small>
-
-                </a>
-
-                <a href="#"
-                   class="btn btn-outline">
-
-                    App Store
-                    <small>(Coming Soon)</small>
-
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================================
-     Newsletter
-=========================================================== -->
-
-<section class="newsletter-section">
-
-    <div class="container">
-
-        <div class="calculator-card">
-
-            <header class="section-header">
-
-                <h2>
-
-                    Stay Updated
-
-                </h2>
-
-                <p>
-
-                    Get notified when we launch new calculators and mobile apps.
-
-                </p>
-
-            </header>
-
-            <form class="newsletter-form">
-
-                <div class="form-group">
-
-                    <label for="newsletterEmail">
-
-                        Email Address
-
-                    </label>
-
-                    <input
-                        id="newsletterEmail"
-                        type="email"
-                        placeholder="name@example.com">
-
-                </div>
-
-                <button
-                    class="btn btn-primary">
-
-                    Notify Me
-
-                </button>
-
-            </form>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================================
-     Call To Action
-=========================================================== -->
-
-<section class="cta-section">
-
-    <div class="container">
-
-        <div class="download-card">
-
-            <h2>
-
-                Start Exploring Your Life Journey
-
-            </h2>
-
-            <p>
-
-                Discover your exact age, life statistics, birthday countdown,
-                and much more with MyAge.
-
-            </p>
-
-            <a href="#calculator"
-               class="btn btn-primary btn-lg">
-
-                Calculate My Age
-
-            </a>
-
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ==========================================================
-     Footer
-=========================================================== -->
-
-<footer class="footer">
-
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <!-- Brand -->
-
-            <section>
-
-                <a href="/"
-                   class="logo">
-
-                    <img
-                        src="assets/images/logo.svg"
-                        alt="MyAge Logo"
-                        width="40"
-                        height="40">
-
-                    <span>MyAge</span>
-
-                </a>
-
-                <p>
-
-                    Know Your Age.
-                    Understand Your Journey.
-
-                </p>
-
-            </section>
-
-            <!-- Tools -->
-
-            <section>
-
-                <h3>Calculators</h3>
-
-                <ul>
-
-                    <li>
-                        <a href="#calculator">
-                            Age Calculator
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#tools">
-                            Date Difference
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#tools">
-                            Work Experience
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="#tools">
-                            Retirement Planner
-                        </a>
-                    </li>
-
-                </ul>
-
-            </section>
-
-            <!-- Company -->
-
-            <section>
-
-                <h3>Company</h3>
-
-                <ul>
-
-                    <li>
-                        <a href="/pages/about.html">
-                            About
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/blog.html">
-                            Blog
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/contact.html">
-                            Contact
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/privacy.html">
-                            Privacy Policy
-                        </a>
-                    </li>
-
-                </ul>
-
-            </section>
-
-            <!-- Support -->
-
-            <section>
-
-                <h3>Support</h3>
-
-                <ul>
-
-                    <li>
-                        <a href="#faq">
-                            FAQ
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/terms.html">
-                            Terms of Service
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/disclaimer.html">
-                            Disclaimer
-                        </a>
-                    </li>
-
-                    <li>
-                        <a href="/pages/sitemap.html">
-                            Sitemap
-                        </a>
-                    </li>
-
-                </ul>
-
-            </section>
-
-        </div>
-
-        <hr>
-
-        <div class="footer-bottom">
-
-            <p>
-
-                © <span id="currentYear"></span>
-                MyAge.
-                All Rights Reserved.
-
-            </p>
-
-            <div class="footer-links">
-
-                <a href="/pages/privacy.html">
-                    Privacy
-                </a>
-
-                <a href="/pages/terms.html">
-                    Terms
-                </a>
-
-                <a href="/pages/contact.html">
-                    Contact
-                </a>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</footer>
-
-<!-- ==========================================================
-     Back To Top
-=========================================================== -->
-
-<button
-    id="backToTop"
-    class="btn btn-primary back-to-top"
-    aria-label="Back to top">
-
-    ↑
-
-</button>
-
-<!-- ==========================================================
-     Global Loader
-=========================================================== -->
-
-<div
-    id="pageLoader"
-    class="loader-overlay"
-    hidden>
-
-    <div class="spinner spinner-lg"></div>
+    <footer>
+        © 2026 MyAge. All rights reserved.
+    </footer>
 
 </div>
-
-<!-- ==========================================================
-     Toast Notifications
-=========================================================== -->
-
-<div
-    id="toastContainer"
-    class="toast-container"
-    aria-live="polite"
-    aria-atomic="true">
-
-</div>
-
-<!-- ==========================================================
-     Modal Container
-=========================================================== -->
-
-<div
-    id="modalContainer">
-
-</div>
-
-<!-- ==========================================================
-     Scripts
-=========================================================== -->
-
-<script
-    type="module"
-    src="js/app.js">
-
-</script>
-
-<!-- ==========================================================
-     End Main
-=========================================================== -->
-
-</main>
 
 </body>
-
 </html>
