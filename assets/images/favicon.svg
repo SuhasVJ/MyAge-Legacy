@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 64 64"
+    width="64"
+    height="64"
+    role="img"
+    aria-labelledby="title desc">
+
+    <title id="title">MyAge Favicon</title>
+    <desc id="desc">
+        MyAge favicon with a bold letter M.
+    </desc>
+
+    <!-- Background -->
+
+    <rect
+        x="4"
+        y="4"
+        width="56"
+        height="56"
+        rx="14"
+        fill="#2563EB"/>
+
+    <!-- Calendar Tabs -->
+
+    <rect
+        x="16"
+        y="2"
+        width="6"
+        height="12"
+        rx="3"
+        fill="#FFFFFF"/>
+
+    <rect
+        x="42"
+        y="2"
+        width="6"
+        height="12"
+        rx="3"
+        fill="#FFFFFF"/>
+
+    <!-- Letter M -->
+
+    <path
+        d="
+            M18 46
+            V18
+            L26 30
+            L32 22
+            L38 30
+            L46 18
+            V46
+        "
+        fill="none"
+        stroke="#FFFFFF"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+</svg>

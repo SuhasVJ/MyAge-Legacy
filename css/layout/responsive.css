@@ -1,0 +1,179 @@
+/* ==========================================================================
+   MyAge 2.0
+   Responsive Layout
+   Version : 1.0
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Large Desktop (≤ 1200px)
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+
+    .container {
+        width: min(100% - 2rem, var(--container-xl));
+    }
+
+    .hero-grid {
+        gap: var(--space-7);
+    }
+
+}
+
+/* ==========================================================================
+   Tablet Landscape (≤ 992px)
+   ========================================================================== */
+
+@media (max-width: 992px) {
+
+    section {
+        padding-block: var(--space-8);
+    }
+
+    .hero {
+        min-height: auto;
+        padding-block: var(--space-8);
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: var(--space-7);
+    }
+
+    .hero-content {
+        align-items: center;
+    }
+
+    .hero-image {
+        order: -1;
+    }
+
+    .dashboard-grid,
+    .statistics-grid,
+    .features-grid,
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+/* ==========================================================================
+   Tablet Portrait (≤ 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+
+    .container {
+        width: min(100% - 1.5rem, 100%);
+    }
+
+    section {
+        padding-block: var(--space-7);
+    }
+
+    .header {
+        position: sticky;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding-block: var(--space-4);
+        gap: var(--space-4);
+    }
+
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: var(--space-4);
+    }
+
+    .calculator-card {
+        padding: var(--space-5);
+    }
+
+    .dashboard-grid,
+    .statistics-grid,
+    .features-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header {
+        margin-bottom: var(--space-6);
+    }
+
+}
+
+/* ==========================================================================
+   Mobile (≤ 576px)
+   ========================================================================== */
+
+@media (max-width: 576px) {
+
+    .logo {
+        font-size: var(--font-xl);
+    }
+
+    .hero {
+        padding-block: var(--space-6);
+    }
+
+    .hero-grid {
+        gap: var(--space-6);
+    }
+
+    .hero-image img {
+        max-width: 320px;
+    }
+
+    .calculator-card,
+    .dashboard-card,
+    .feature-card,
+    .faq-item {
+        padding: var(--space-4);
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: var(--space-3);
+    }
+
+    .footer {
+        text-align: center;
+    }
+
+}
+
+/* ==========================================================================
+   Small Mobile (≤ 400px)
+   ========================================================================== */
+
+@media (max-width: 400px) {
+
+    html {
+        font-size: 15px;
+    }
+
+    .container {
+        width: calc(100% - 1rem);
+    }
+
+    .hero-image img {
+        max-width: 260px;
+    }
+
+    .calculator-card,
+    .dashboard-card,
+    .feature-card {
+        border-radius: var(--radius-md);
+    }
+
+}

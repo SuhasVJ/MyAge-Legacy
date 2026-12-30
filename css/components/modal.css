@@ -1,0 +1,266 @@
+/* ==========================================================================
+   MyAge 2.0
+   Modal
+   Version : 1.0
+   ========================================================================== */
+
+
+/* ==========================================================================
+   Overlay
+   ========================================================================== */
+
+.modal {
+
+    position: fixed;
+
+    inset: 0;
+
+    display: flex;
+
+    justify-content: center;
+    align-items: center;
+
+    padding: var(--space-5);
+
+    background: rgba(0,0,0,.55);
+
+    backdrop-filter: blur(6px);
+
+    opacity: 0;
+
+    visibility: hidden;
+
+    transition:
+        opacity var(--transition-fast),
+        visibility var(--transition-fast);
+
+    z-index: var(--z-modal);
+
+}
+
+.modal.active{
+
+    opacity:1;
+
+    visibility:visible;
+
+}
+
+/* ==========================================================================
+   Dialog
+   ========================================================================== */
+
+.modal-dialog{
+
+    width:100%;
+
+    max-width:600px;
+
+    background:var(--color-surface);
+
+    border-radius:var(--radius-xl);
+
+    box-shadow:var(--shadow-lg);
+
+    transform:translateY(25px) scale(.98);
+
+    transition:transform var(--transition-normal);
+
+    overflow:hidden;
+
+}
+
+.modal.active .modal-dialog{
+
+    transform:translateY(0) scale(1);
+
+}
+
+/* ==========================================================================
+   Sizes
+   ========================================================================== */
+
+.modal-sm{
+
+    max-width:420px;
+
+}
+
+.modal-lg{
+
+    max-width:900px;
+
+}
+
+.modal-xl{
+
+    max-width:1200px;
+
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.modal-header{
+
+    display:flex;
+
+    justify-content:space-between;
+    align-items:center;
+
+    padding:1.25rem 1.5rem;
+
+    border-bottom:1px solid var(--color-border);
+
+}
+
+.modal-title{
+
+    margin:0;
+
+    font-size:var(--font-xl);
+
+    font-weight:var(--weight-semibold);
+
+}
+
+/* ==========================================================================
+   Close Button
+   ========================================================================== */
+
+.modal-close{
+
+    width:40px;
+    height:40px;
+
+    display:inline-flex;
+
+    justify-content:center;
+    align-items:center;
+
+    background:transparent;
+
+    border:none;
+
+    border-radius:50%;
+
+    cursor:pointer;
+
+    transition:
+        background var(--transition-fast),
+        transform var(--transition-fast);
+
+}
+
+.modal-close:hover{
+
+    background:var(--color-surface-alt);
+
+    transform:rotate(90deg);
+
+}
+
+.modal-close:focus-visible{
+
+    outline:3px solid var(--color-primary-light);
+
+    outline-offset:2px;
+
+}
+
+/* ==========================================================================
+   Body
+   ========================================================================== */
+
+.modal-body{
+
+    padding:1.5rem;
+
+    max-height:70vh;
+
+    overflow:auto;
+
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.modal-footer{
+
+    display:flex;
+
+    justify-content:flex-end;
+
+    gap:var(--space-3);
+
+    padding:1.25rem 1.5rem;
+
+    border-top:1px solid var(--color-border);
+
+}
+
+/* ==========================================================================
+   Scroll Lock
+   ========================================================================== */
+
+body.modal-open{
+
+    overflow:hidden;
+
+}
+
+/* ==========================================================================
+   Animation
+   ========================================================================== */
+
+@keyframes modalFade{
+
+    from{
+
+        opacity:0;
+
+    }
+
+    to{
+
+        opacity:1;
+
+    }
+
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width:768px){
+
+    .modal{
+
+        padding:var(--space-3);
+
+    }
+
+    .modal-dialog{
+
+        width:100%;
+
+        max-height:95vh;
+
+    }
+
+    .modal-footer{
+
+        flex-direction:column;
+
+    }
+
+    .modal-footer .btn{
+
+        width:100%;
+
+    }
+
+}

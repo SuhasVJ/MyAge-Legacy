@@ -1,0 +1,28 @@
+/* Core */
+@import "./core/variables.css";
+@import "./core/reset.css";
+@import "./core/typography.css";
+
+/* Layout */
+@import "./layout/layout.css";
+@import "./layout/responsive.css";
+
+/* Components */
+@import "./components/navigation.css";
+@import "./components/buttons.css";
+@import "./components/cards.css";
+@import "./components/forms.css";
+@import "./components/footer.css";
+@import "./components/accordion.css";
+@import "./components/badges.css";
+@import "./components/modal.css";
+@import "./components/alerts.css";
+@import "./components/loader.css";
+@import "./components/tooltip.css";
+
+/* Utilities */
+@import "./utilities.css";
+@import "./animations.css";
+
+/* Pages - KEEP THIS LAST */
+@import "./pages/home.css";
